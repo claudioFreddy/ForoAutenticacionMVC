@@ -1,0 +1,15 @@
+# Build
+bin/
+obj/
+
+# Visual Studio / VS Code
+.vs/
+*.user
+*.suo
+
+# Base de datos local
+app.db
+
+# Configuración local
+appsettings.Development.json
+

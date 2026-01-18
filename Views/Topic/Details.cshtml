@@ -1,0 +1,49 @@
+﻿@model ForoAutenticacion.Models.Topic
+
+<h2>@Model.Titulo</h2>
+<p>@Model.Contenido</p>
+<p><strong>Publicado por:</strong> @Model.AutorEmail - @Model.FechaCreacion</p>
+
+<hr />
+
+<h4>Respuestas</h4>
+
+@if (Model.Respuestas != null && Model.Respuestas.Count > 0)
+{
+    foreach (var r in Model.Respuestas)
+    {
+        <div class="mb-3 border-bottom pb-2">
+            <p>@r.Contenido</p>
+            <small>Por @r.AutorEmail - @r.FechaCreacion</small>
+        </div>
+    }
+}
+else
+{
+    <p>Sé el primero en responder este tema.</p>
+}
+
+<hr />
+
+@if (User.Identity.IsAuthenticated)
+{
+    <form asp-action="AgregarRespuesta" method="post">
+        <input type="hidden" name="topicId" value="@Model.Id" />
+        <div class="form-group">
+            <label>Escribe una respuesta:</label>
+            <textarea id="respuestaText" name="contenido" class="form-control" required></textarea>
+        </div>
+        <button id="btnResponder" type="submit" class="btn btn-primary mt-2" disabled>Responder</button>
+    </form>
+}
+else
+{
+    <p><a asp-area="Identity" asp-page="/Account/Login">Inicia sesión</a> para responder.</p>
+}
+<p class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary">← Volver a la lista de temas</a>
+</p> 
+
+@section Scripts {
+    <script src="~/js/respuestas.js"></script>
+}
